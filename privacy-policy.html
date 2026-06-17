@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Outlook Mail Notifier</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-size: 16px; line-height: 1.7;
+      color: #1a1a2e; background: #f8f9fc;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { margin-bottom: 40px; border-bottom: 2px solid #0078D4; padding-bottom: 24px; }
+    header h1 { font-size: 2rem; color: #0078D4; margin-bottom: 6px; }
+    header p  { color: #555; font-size: 0.95rem; }
+    h2 { font-size: 1.2rem; color: #0078D4; margin: 36px 0 10px; }
+    h3 { font-size: 1rem; font-weight: 700; margin: 22px 0 6px; color: #1a1a2e; }
+    p  { margin-bottom: 12px; }
+    ul { margin: 8px 0 12px 24px; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; }
+    th, td { text-align: left; padding: 10px 14px; border: 1px solid #dde3ec; font-size: 0.93rem; }
+    th { background: #eef4fc; font-weight: 700; }
+    tr:nth-child(even) td { background: #f6f9fd; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 99px;
+      font-size: 0.78rem; font-weight: 700; margin-left: 8px;
+    }
+    .badge-no  { background: #d4edda; color: #155724; }
+    .badge-yes { background: #fff3cd; color: #856404; }
+    a { color: #0078D4; }
+    footer { margin-top: 56px; border-top: 1px solid #dde3ec; padding-top: 20px;
+             color: #888; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Privacy Policy</h1>
+    <p>
+      <strong>Extension:</strong> Outlook Mail Notifier &nbsp;|&nbsp;
+      <strong>Developer:</strong> Shiv Chand Burdak &nbsp;|&nbsp;
+      <strong>Effective date:</strong> June 17, 2026 &nbsp;|&nbsp;
+      <strong>Last updated:</strong> June 17, 2026
+    </p>
+  </header>
+
+  <!-- 1 -->
+  <h2>1. Overview</h2>
+  <p>
+    Outlook Mail Notifier ("the Extension") is a Google Chrome browser extension that connects
+    to your Microsoft Outlook / Microsoft 365 mailbox and displays unread email notifications
+    directly in the Chrome toolbar popup. This Privacy Policy explains what data is accessed,
+    how it is used, and your rights as a user.
+  </p>
+  <p>
+    <strong>We do not operate any backend server. No user data is ever transmitted to the
+    developer or any third-party server controlled by the developer.</strong>
+    All processing happens locally in your browser, except for the two third-party services
+    described in Section 5.
+  </p>
+
+  <!-- 2 -->
+  <h2>2. Data We Access</h2>
+
+  <h3>2.1 Microsoft Account &amp; Email Data</h3>
+  <p>
+    When you sign in, the Extension requests the following
+    <strong>delegated OAuth 2.0 permissions</strong> from Microsoft:
+  </p>
+  <table>
+    <tr><th>Permission</th><th>Why it is needed</th><th>Stored locally?</th></tr>
+    <tr>
+      <td><code>Mail.Read</code></td>
+      <td>Read unread messages in your inbox to display notification counts and previews.</td>
+      <td>No — fetched on demand, never persisted to disk.</td>
+    </tr>
+    <tr>
+      <td><code>User.Read</code></td>
+      <td>Retrieve your email address and display name to label the account in the popup.</td>
+      <td>Email address only — stored locally in <code>chrome.storage.local</code>.</td>
+    </tr>
+    <tr>
+      <td><code>openid</code> / <code>profile</code></td>
+      <td>Standard OpenID Connect scopes required by Microsoft's OAuth flow.</td>
+      <td>No.</td>
+    </tr>
+    <tr>
+      <td><code>offline_access</code></td>
+      <td>Obtain a refresh token so the Extension can renew access silently without requiring you to sign in repeatedly.</td>
+      <td>Refresh token stored in <code>chrome.storage.local</code>.</td>
+    </tr>
+  </table>
+
+  <h3>2.2 OAuth Tokens</h3>
+  <p>
+    The Extension stores your Microsoft OAuth <strong>access token</strong> and
+    <strong>refresh token</strong> in <code>chrome.storage.local</code> on your device only.
+    These tokens are used exclusively to make authenticated requests to the Microsoft Graph API
+    on your behalf. They are never sent to any server controlled by the developer.
+  </p>
+
+  <h3>2.3 Extension Settings</h3>
+  <p>
+    Your preferences (notification sound, polling interval, Do-Not-Disturb hours, quick-access
+    button toggle, account order) are stored in <code>chrome.storage.sync</code>, which Chrome
+    may synchronise across your own devices via your Google account. No developer server is
+    involved.
+  </p>
+
+  <h3>2.4 What We Do NOT Collect</h3>
+  <ul>
+    <li>Full email body content is fetched only when you click to open a message and is
+        <strong>never stored</strong> anywhere after you close the popup.</li>
+    <li>No attachments, contacts, calendar data, or any Microsoft data beyond what is listed
+        above is accessed.</li>
+    <li>No browsing history, keystrokes, form data, or any other personal data is collected.</li>
+    <li>No data is sold, licensed, or shared with advertisers or data brokers.</li>
+  </ul>
+
+  <!-- 3 -->
+  <h2>3. How We Use the Data</h2>
+  <table>
+    <tr><th>Data</th><th>Purpose</th></tr>
+    <tr>
+      <td>Unread email count &amp; message list</td>
+      <td>Display the badge number on the Chrome toolbar icon and populate the popup inbox list.</td>
+    </tr>
+    <tr>
+      <td>Message subject, sender, preview text</td>
+      <td>Show a preview card in the popup so you can decide whether to open the email.</td>
+    </tr>
+    <tr>
+      <td>Full message body (on demand)</td>
+      <td>Render the email inside the expanded popup view when you tap a card to read it.</td>
+    </tr>
+    <tr>
+      <td>Your email address</td>
+      <td>Label the account chip in the popup header; used as a storage key for settings.</td>
+    </tr>
+    <tr>
+      <td>OAuth tokens</td>
+      <td>Authenticate Microsoft Graph API calls on your behalf without requiring repeated sign-ins.</td>
+    </tr>
+  </table>
+
+  <!-- 4 -->
+  <h2>4. Data Storage &amp; Security</h2>
+  <ul>
+    <li>All data is stored <strong>on your local device</strong> in Chrome's encrypted extension
+        storage (<code>chrome.storage.local</code> / <code>chrome.storage.sync</code>).</li>
+    <li>OAuth tokens are protected by Chrome's sandboxed extension storage, which is inaccessible
+        to websites and other extensions.</li>
+    <li>You can delete all stored data at any time by removing the Extension from Chrome
+        (<em>chrome://extensions → Remove</em>).</li>
+    <li>You can revoke the Extension's Microsoft access at any time in your
+        <a href="https://account.microsoft.com/permissions" target="_blank" rel="noopener">
+        Microsoft account permissions page</a>.</li>
+  </ul>
+
+  <!-- 5 -->
+  <h2>5. Third-Party Services</h2>
+
+  <h3>5.1 Microsoft Graph API</h3>
+  <p>
+    Email data is fetched from Microsoft's servers via the
+    <a href="https://learn.microsoft.com/en-us/graph/overview" target="_blank" rel="noopener">
+    Microsoft Graph API</a>. Microsoft processes your data in accordance with the
+    <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener">
+    Microsoft Privacy Statement</a>.
+  </p>
+
+  <h3>5.2 Amplitude Analytics</h3>
+  <p>
+    The Extension uses
+    <a href="https://amplitude.com/privacy" target="_blank" rel="noopener">Amplitude</a>
+    to collect <strong>anonymous, aggregated usage events</strong> (e.g., "popup opened",
+    "email opened", "account added"). Amplitude receives:
+  </p>
+  <ul>
+    <li>A randomly generated, anonymous device ID and user ID (no connection to your name or email).</li>
+    <li>Event names (e.g., <code>POPUP_OPEN</code>, <code>EMAIL_OPEN</code>).</li>
+    <li>No email content, email addresses, or personally identifiable information is sent to Amplitude.</li>
+  </ul>
+  <p>
+    Amplitude data is used solely to understand aggregate usage patterns and improve the
+    Extension. You may opt out of analytics by disabling the Extension or by using a browser
+    that blocks Amplitude's domains.
+  </p>
+
+  <!-- 6 -->
+  <h2>6. Permissions Explained</h2>
+  <p>The Extension requests the following Chrome permissions:</p>
+  <table>
+    <tr><th>Permission</th><th>Justification</th></tr>
+    <tr><td><code>identity</code></td><td>Required to launch Microsoft's OAuth sign-in flow via <code>chrome.identity.launchWebAuthFlow</code>.</td></tr>
+    <tr><td><code>storage</code></td><td>Save OAuth tokens and user preferences locally.</td></tr>
+    <tr><td><code>notifications</code></td><td>Display desktop notifications when new email arrives.</td></tr>
+    <tr><td><code>tabs</code></td><td>Detect existing Outlook browser tabs so the Extension can focus them instead of opening duplicates.</td></tr>
+    <tr><td><code>scripting</code></td><td>Inject a small floating quick-access button into web pages (can be disabled in Settings).</td></tr>
+    <tr><td><code>alarms</code></td><td>Poll for new emails at a configurable interval (minimum 30 seconds).</td></tr>
+    <tr><td><code>offscreen</code></td><td>Play notification sounds via an offscreen audio context (Chrome Manifest V3 requirement).</td></tr>
+    <tr><td><code>activeTab</code></td><td>Required alongside <code>scripting</code> for content script injection.</td></tr>
+    <tr><td>Host permission: <code>&lt;all_urls&gt;</code></td><td>The floating quick-access button must be injectable on any page the user visits. Without this, the button cannot appear on most sites.</td></tr>
+  </table>
+
+  <!-- 7 -->
+  <h2>7. Children's Privacy</h2>
+  <p>
+    The Extension is not directed at children under the age of 13 (or the applicable age in your
+    jurisdiction). We do not knowingly collect any information from children. If you believe a
+    child has used the Extension, please contact us and we will take appropriate steps.
+  </p>
+
+  <!-- 8 -->
+  <h2>8. Changes to This Policy</h2>
+  <p>
+    We may update this Privacy Policy from time to time. When we do, we will update the
+    "Last updated" date at the top of this page and, where appropriate, notify users via the
+    Chrome Web Store listing. Continued use of the Extension after changes constitutes
+    acceptance of the updated policy.
+  </p>
+
+  <!-- 9 -->
+  <h2>9. Your Rights</h2>
+  <p>
+    Depending on your jurisdiction, you may have rights to access, correct, delete, or restrict
+    processing of your personal data. Because the Extension stores data only on your local
+    device and within your Microsoft account, you can exercise these rights directly:
+  </p>
+  <ul>
+    <li><strong>Delete local data:</strong> Remove the Extension from Chrome.</li>
+    <li><strong>Revoke Microsoft access:</strong>
+        <a href="https://account.microsoft.com/permissions" target="_blank" rel="noopener">
+        account.microsoft.com/permissions</a></li>
+    <li><strong>Manage analytics:</strong> Block Amplitude domains in your network or browser settings.</li>
+    <li><strong>Contact us:</strong> See Section 10 below.</li>
+  </ul>
+
+  <!-- 10 -->
+  <h2>10. Contact</h2>
+  <p>
+    If you have questions about this Privacy Policy or the Extension's data practices, please
+    contact the developer:
+  </p>
+  <p>
+    <strong>Developer:</strong> Shiv Chand Burdak<br/>
+    <strong>Email:</strong>
+    <a href="mailto:shivchandburdak2001@outlook.com">shivchandburdak2001@outlook.com</a><br/>
+    <strong>GitHub:</strong>
+    <a href="https://github.com/bhhsk11-lab" target="_blank" rel="noopener">
+    github.com/bhhsk11-lab</a>
+  </p>
+
+  <footer>
+    <p>© 2026 Shiv Chand Burdak. Outlook Mail Notifier is an independent project and is not
+    affiliated with, endorsed by, or sponsored by Microsoft Corporation.</p>
+  </footer>
+
+</div>
+</body>
+</html>
